@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reach — for the people closest to you</title>
+<meta name="description" content="A private app for your closest friends and family: a calm feed, chats, plans and gentle reminders to stay in touch. No ads, no strangers, end-to-end encrypted.">
+<meta property="og:title" content="Reach — for the people closest to you">
+<meta property="og:description" content="A calm feed, private chats, plans together and gentle reminders. Only your people. No ads. End-to-end encrypted.">
+<meta property="og:image" content="https://www.reachapp-people.com/assets/icon.png">
+<meta name="apple-itunes-app" content="app-id=6758571466">
+<meta name="theme-color" content="#7D55FA">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7D55FA;
+    --purple-deep: #5B3FE6;
+    --purple-soft: #EFEBFD;
+    --pink: #E8489A;
+    --ink: #17151F;
+    --soft: #5F5B6E;
+    --line: #ECEAF3;
+    --bg: #FFFFFF;
+    --tint: #F7F5FD;
+    --card: #FFFFFF;
+    --night: #14121C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #F3F1F9; --soft: #B3AFC2; --line: #2A2736; --bg: #0E0D13; --tint: #16141F;
+      --card: #1B1926; --purple-soft: #2A2340;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+  /* Nav */
+  nav { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding-top: env(safe-area-inset-top); }
+  nav .wrap { display: flex; align-items: center; gap: 16px; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,.85); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .nav-links a:hover { color: #fff; }
+  .langs { display: flex; gap: 2px; background: rgba(255,255,255,.14); border-radius: 999px; padding: 3px; }
+  .langs button {
+    border: 0; background: transparent; color: rgba(255,255,255,.8); font: 700 12px/1 inherit;
+    padding: 7px 9px; border-radius: 999px; cursor: pointer; font-family: inherit;
+  }
+  .langs button[aria-pressed="true"] { background: #fff; color: var(--purple-deep); }
+  @media (max-width: 760px) { .nav-links a { display: none; } }
+
+  /* App Store button */
+  .store {
+    display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff;
+    text-decoration: none; padding: 11px 20px 11px 16px; border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(20, 10, 60, .25); transition: transform .15s ease;
+  }
+  .store:hover { transform: translateY(-2px); }
+  .store svg { width: 26px; height: 26px; fill: #fff; flex: none; }
+  .store small { display: block; font-size: 11px; font-weight: 500; opacity: .85; line-height: 1.1; }
+  .store strong { display: block; font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -.2px; }
+  .store.light { background: #fff; color: #000; }
+  .store.light svg { fill: #000; }
+
+  /* Hero */
+  .hero {
+    position: relative; color: #fff; overflow: hidden;
+    background: radial-gradient(1200px 600px at 80% -10%, #A48BFF 0%, transparent 60%),
+                radial-gradient(900px 500px at 0% 100%, #E8489A55 0%, transparent 60%),
+                linear-gradient(160deg, #5B3FE6 0%, #7D55FA 55%, #8C6BFF 100%);
+    padding: calc(120px + env(safe-area-inset-top)) 0 0;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .hero .eyebrow { background: rgba(255,255,255,.16); padding: 7px 12px; border-radius: 999px; }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.04; letter-spacing: -2px; margin: 18px 0 18px; font-weight: 800; }
+  .hero p.lead { font-size: clamp(17px, 1.6vw, 20px); color: rgba(255,255,255,.88); max-width: 520px; margin: 0 0 30px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .hero-note { font-size: 14px; color: rgba(255,255,255,.75); }
+  .hero-phones { position: relative; height: 640px; }
+  .hero-phones .phone { position: absolute; width: 270px; }
+  .hero-phones .p1 { left: 50%; top: 20px; transform: translateX(-50%); z-index: 3; }
+  .hero-phones .p2 { left: 4%; top: 110px; transform: rotate(-8deg); z-index: 2; width: 236px; opacity: .97; }
+  .hero-phones .p3 { right: 2%; top: 110px; transform: rotate(8deg); z-index: 2; width: 236px; opacity: .97; }
+  .hero-fade { height: 90px; background: linear-gradient(to bottom, transparent, var(--bg)); margin-top: -90px; position: relative; z-index: 4; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-phones { height: 520px; margin-top: 10px; }
+    .hero-phones .phone { width: 220px; }
+    .hero-phones .p2, .hero-phones .p3 { width: 190px; top: 80px; }
+    .hero-phones .p2 { left: -2%; }
+    .hero-phones .p3 { right: -2%; }
+  }
+  @media (max-width: 420px) {
+    .hero-phones { height: 440px; }
+    .hero-phones .phone { width: 190px; }
+    .hero-phones .p2, .hero-phones .p3 { width: 160px; }
+  }
+
+  /* Phone frame */
+  /* Corners and bezel scale with the phone's width, so every mockup has the same shape
+     whatever size it's drawn at: the screen's corner is 11.5% of the phone's width, the
+     bezel 3%, and the frame's corner the two together (as an ellipse, since % radii
+     follow height vertically). */
+  .phone {
+    container-type: inline-size; padding: 0; background: #0B0A10;
+    border-radius: 14.5% / 6.9%;
+    box-shadow: 0 30px 70px rgba(22, 8, 70, .35), 0 0 0 1px rgba(255,255,255,.06) inset;
+  }
+  .phone img {
+    width: 94%; margin: 3%; border-radius: 11.5cqw; aspect-ratio: 660 / 1434;
+    object-fit: cover; background: #eee;
+  }
+
+  /* Promise strip */
+  .promises { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 10px 0 0; }
+  .promise { background: var(--tint); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+  .promise .ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff; margin-bottom: 12px; }
+  .promise .ico svg { width: 20px; height: 20px; }
+  .promise strong { display: block; font-size: 16px; margin-bottom: 3px; }
+  .promise span { color: var(--soft); font-size: 14px; }
+  @media (max-width: 900px) { .promises { grid-template-columns: 1fr 1fr; } }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .center { text-align: center; }
+  .section-eyebrow { color: var(--purple); }
+  h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.08; letter-spacing: -1.3px; margin: 12px 0 16px; font-weight: 800; }
+  .sub { color: var(--soft); font-size: 18px; max-width: 620px; }
+  .center .sub { margin: 0 auto; }
+
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .feature + .feature { margin-top: 120px; }
+  .feature.flip .copy { order: 2; }
+  .feature .copy p { color: var(--soft); font-size: 18px; margin: 0 0 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .chips li {
+    background: var(--purple-soft); color: var(--purple); font-weight: 600; font-size: 14px;
+    padding: 8px 13px; border-radius: 999px;
+  }
+  @media (prefers-color-scheme: dark) { .chips li { color: #BBA8FF; } }
+  .stage {
+    position: relative; border-radius: 36px; padding: 40px 20px; min-height: 560px;
+    display: flex; justify-content: center; align-items: center; gap: 18px;
+    background: radial-gradient(500px 300px at 30% 20%, #A48BFF33, transparent 70%),
+                radial-gradient(400px 300px at 80% 90%, #E8489A26, transparent 70%), var(--tint);
+    border: 1px solid var(--line);
+  }
+  .stage .phone { width: 250px; }
+  .stage.duo .phone { width: 220px; }
+  .stage.duo .phone:nth-child(2) { margin-top: 70px; }
+  .stage.trio .phone { width: 190px; }
+  .stage.trio .phone:nth-child(2) { margin-top: -50px; }
+  .stage.trio .phone:nth-child(3) { margin-top: 50px; }
+  .badge-new {
+    display: inline-block; background: linear-gradient(90deg, #7D55FA, #E8489A); color: #fff;
+    font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle;
+  }
+  @media (max-width: 900px) {
+    section { padding: 72px 0; }
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 34px; }
+    .feature.flip .copy { order: 0; }
+    .feature + .feature { margin-top: 84px; }
+    .stage { min-height: 0; padding: 28px 10px; gap: 10px; }
+    .stage .phone { width: 220px; }
+    .stage.duo .phone { width: 46%; max-width: 210px; }
+    .stage.trio .phone { width: 31%; max-width: 170px; }
+    .stage.trio .phone:nth-child(2) { margin-top: -30px; }
+    .stage.trio .phone:nth-child(3) { margin-top: 30px; }
+    .stage.duo .phone:nth-child(2) { margin-top: 40px; }
+  }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; counter-reset: step; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 26px; text-align: left; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    background: var(--purple); color: #fff; font-weight: 800; margin-bottom: 16px;
+  }
+  .step strong { font-size: 19px; display: block; margin-bottom: 6px; }
+  .step span { color: var(--soft); }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+
+  /* Privacy band */
+  .privacy { background: var(--night); color: #fff; border-radius: 40px; margin: 0 12px; padding: 88px 0; }
+  .privacy .sub { color: #B9B4CC; }
+  .privacy .section-eyebrow { color: #B9A6FF; }
+  .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+  .pcard { background: #1E1B2A; border: 1px solid #2B2738; border-radius: 22px; padding: 24px; }
+  .pcard .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px;
+    background: linear-gradient(135deg, #7D55FA, #A48BFF); }
+  .pcard .ico svg { width: 20px; height: 20px; color: #fff; }
+  .pcard strong { display: block; font-size: 17px; margin-bottom: 6px; }
+  .pcard span { color: #B9B4CC; font-size: 15px; }
+  .privacy a.more { color: #CBBDFF; font-weight: 700; text-decoration: none; display: inline-block; margin-top: 30px; }
+  @media (max-width: 900px) { .pgrid { grid-template-columns: 1fr; } .privacy { border-radius: 28px; padding: 64px 0; } }
+
+  /* Also */
+  .also { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+  .also div { border: 1px solid var(--line); border-radius: 20px; padding: 20px; background: var(--card); }
+  .also strong { display: block; margin-bottom: 4px; }
+  .also span { color: var(--soft); font-size: 14px; }
+  @media (max-width: 900px) { .also { grid-template-columns: 1fr 1fr; } }
+
+  /* FAQ */
+  .faq { max-width: 760px; margin: 40px auto 0; }
+  details { border-bottom: 1px solid var(--line); padding: 18px 4px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--purple); font-size: 24px; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--soft); margin: 10px 0 0; }
+
+  /* Final CTA */
+  .final {
+    margin: 0 12px; border-radius: 40px; color: #fff; text-align: center; padding: 84px 20px;
+    background: radial-gradient(700px 400px at 50% 0%, #A48BFF, transparent 70%), linear-gradient(160deg, #5B3FE6, #7D55FA);
+  }
+  .final img.icon { width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 22px; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+  .final h2 { margin-top: 0; }
+  .final p { color: rgba(255,255,255,.85); font-size: 18px; margin: 0 auto 28px; max-width: 520px; }
+
+  footer { padding: 56px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--soft); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  footer a { text-decoration: none; font-weight: 600; }
+  footer a:hover { color: var(--purple); }
+  .fbrand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); font-size: 17px; }
+  .fbrand img { width: 28px; height: 28px; border-radius: 7px; }
+
+  /* Reveal on scroll */
+  .rise { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .rise.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rise { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.73 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.72zM14.08 5.84c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c3 .2 5.5 2.3 5.5 5.3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-noad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5a4 4 0 0 1-.5 8z"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">Reach</a>
+    <div class="nav-links">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="de">DE</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-i18n="heroEyebrow">Only your people</span>
+      <h1 data-i18n="heroTitle">Stay close to the people who matter.</h1>
+      <p class="lead" data-i18n="heroLead">Reach is a private place for your closest friends and family: a calm feed, chats, plans together and gentle reminders to say hi. No ads. No strangers. End-to-end encrypted.</p>
+      <div class="hero-cta">
+        <a class="store" href="https://apps.apple.com/app/id6758571466">
+          <svg><use href="#apple"/></svg>
+          <span><small data-i18n="storeSmall">Download on the</small><strong>App Store</strong></span>
+        </a>
+        <span class="hero-note" data-i18n="heroNote">Free · for iPhone</span>
+      </div>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone p2"><img data-shot="carousel" alt="" fetchpriority="high"></div>
+      <div class="phone p1"><img data-shot="today" alt="" fetchpriority="high"></div>
+      <div class="phone p3"><img data-shot="video" alt="" fetchpriority="high"></div>
+    </div>
+  </div>
+  <div class="hero-fade"></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="promises rise">
+      <div class="promise"><div class="ico" style="background:#7D55FA"><svg><use href="#i-people"/></svg></div><strong data-i18n="p1t">Just your circle</strong><span data-i18n="p1d">Friends and family you actually know. No followers, no strangers.</span></div>
+      <div class="promise"><div class="ico" style="background:#E8489A"><svg><use href="#i-lock"/></svg></div><strong data-i18n="p2t">Private by design</strong><span data-i18n="p2d">Messages and posts are end-to-end encrypted.</span></div>
+      <div class="promise"><div class="ico" style="background:#2FA36B"><svg><use href="#i-noad"/></svg></div><strong data-i18n="p3t">No ads, no algorithm</strong><span data-i18n="p3d">Your feed is your people, in order. Nothing is sold.</span></div>
+      <div class="promise"><div class="ico" style="background:#F2A33A"><svg><use href="#i-clock"/></svg></div><strong data-i18n="p4t">Here for 7 days</strong><span data-i18n="p4d">Posts leave the feed after a week. Yours stay in your archive.</span></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="feature">
+        <div class="copy rise">
+          <span class="eyebrow section-eyebrow" data-i18n="f1e">Today</span>
+          <h2 data-i18n="f1t">Never let a friendship drift.</h2>
+          <p data-i18n="f1d">Every day, Reach shows who's due a hello, whose birthday it is and what you've planned. Tap Say hi, reach out your way, and Reach remembers when you last talked.</p>
+          <ul class="chips"><li data-i18n="f1c1">Gentle reminders</li><li data-i18n="f1c2">Birthdays</li><li data-i18n="f1c3">Your week, no scores</li></ul>
+        </div>
+        <div class="stage duo rise">
+          <div class="phone"><img data-shot="today" alt="" loading="lazy" data-i18n-alt="altToday"></div>
+          <div class="phone"><img data-shot="week" alt="" loading="lazy" data-i18n-alt="altWeek"></div>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="copy rise">
+          <span class="eyebrow section-eyebrow"><span data-i18n="f2e">Feed</span><span class="badge-new" data-i18n="new">New</span></span>
+          <h2 data-i18n="f2t">Share the moments, not a performance.</h2>
+          <p data-i18n="f2d">Post photos, carousels of up to 10 and 15-second videos for your people only. Add stickers, tag friends, mention them in comments, or cover a photo for friends to scratch off. Everything leaves the feed after 7 days.</p>
+          <ul class="chips"><li data-i18n="f2c1">Carousels</li><li data-i18n="f2c2">Video stickers</li><li data-i18n="f2c3">@mentions</li><li data-i18n="f2c4">Reveal posts</li></ul>
+        </div>
+        <div class="stage trio rise">
+          <div class="phone"><img data-shot="compose" alt="" loading="lazy" data-i18n-alt="altCompose"></div>
+          <div class="phone"><img data-shot="carousel" alt="" loading="lazy" data-i18n-alt="altCarousel"></div>
+          <div class="phone"><img data-shot="video" alt="" loading="lazy" data-i18n-alt="altVideo"></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="copy rise">
+          <span class="eyebrow section-eyebrow" data-i18n="f3e">Messages</span>
+          <h2 data-i18n="f3t">Chats that feel like home.</h2>
+          <p data-i18n="f3d">Private one-to-one and group chats with photos, voice notes and reactions, end-to-end encrypted. Introduce two friends with a card, and one tap connects them.</p>
+          <ul class="chips"><li data-i18n="f3c1">Groups</li><li data-i18n="f3c2">Voice notes</li><li data-i18n="f3c3">Introductions</li></ul>
+        </div>
+        <div class="stage duo rise">
+          <div class="phone"><img data-shot="chat" alt="" loading="lazy" data-i18n-alt="altChat"></div>
+          <div class="phone"><img data-shot="group" alt="" loading="lazy" data-i18n-alt="altGroup"></div>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="copy rise">
+          <span class="eyebrow section-eyebrow" data-i18n="f4e">Plans</span>
+          <h2 data-i18n="f4t">Turn "we should" into "see you Saturday".</h2>
+          <p data-i18n="f4d">Make a plan in seconds, invite friends, and see who's in. Your next plan comes first with a countdown and the place in Maps. The ones that happened become memories.</p>
+          <ul class="chips"><li data-i18n="f4c1">Shared plans</li><li data-i18n="f4c2">Who's bringing what</li><li data-i18n="f4c3">Memories</li></ul>
+        </div>
+        <div class="stage rise">
+          <div class="phone"><img data-shot="plans" alt="" loading="lazy" data-i18n-alt="altPlans"></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="copy rise">
+          <span class="eyebrow section-eyebrow" data-i18n="f5e">People</span>
+          <h2 data-i18n="f5t">Every friend has a story.</h2>
+          <p data-i18n="f5d">Open anyone to see how you've kept in touch, your next plan and the moments you've shared, all kept together in one place.</p>
+          <ul class="chips"><li data-i18n="f5c1">Profiles</li><li data-i18n="f5c2">Moments</li><li data-i18n="f5c3">Notes</li></ul>
+        </div>
+        <div class="stage duo rise">
+          <div class="phone"><img data-shot="profile" alt="" loading="lazy" data-i18n-alt="altProfile"></div>
+          <div class="phone"><img data-shot="moments" alt="" loading="lazy" data-i18n-alt="altMoments"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="center" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow section-eyebrow" data-i18n="howE">How it works</span>
+      <h2 data-i18n="howT">Your circle, in three steps.</h2>
+      <div class="steps">
+        <div class="step rise"><strong data-i18n="s1t">Add your people</strong><span data-i18n="s1d">Pick the friends and family you want to stay close to, and how often you'd like to catch up.</span></div>
+        <div class="step rise"><strong data-i18n="s2t">Invite them</strong><span data-i18n="s2d">Send a link or show your QR code. Once they join, you can chat, post and plan together.</span></div>
+        <div class="step rise"><strong data-i18n="s3t">Stay close</strong><span data-i18n="s3d">Reach nudges you gently when it's time to say hi, so nobody slips away.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div class="wrap center">
+      <span class="eyebrow section-eyebrow" data-i18n="prE">Privacy</span>
+      <h2 data-i18n="prT">Built to keep your life yours.</h2>
+      <p class="sub" data-i18n="prD">Reach makes money from nothing you share. There's no ad business and nothing to sell.</p>
+      <div class="pgrid" style="text-align:left">
+        <div class="pcard rise"><div class="ico"><svg><use href="#i-lock"/></svg></div><strong data-i18n="pc1t">End-to-end encrypted</strong><span data-i18n="pc1d">Messages, posts and photos are sealed on your phone. Not even the Reach team can read them.</span></div>
+        <div class="pcard rise"><div class="ico"><svg><use href="#i-eye"/></svg></div><strong data-i18n="pc2t">Safe by default</strong><span data-i18n="pc2d">Photos are checked on your phone. Nudity can't be posted, and in chats it arrives covered.</span></div>
+        <div class="pcard rise"><div class="ico"><svg><use href="#i-cloud"/></svg></div><strong data-i18n="pc3t">Backed up in your iCloud</strong><span data-i18n="pc3d">Your people, chats and plans are backed up, encrypted, to your own iCloud.</span></div>
+      </div>
+      <a class="more" href="https://join.reachapp-people.com/rules" data-i18n="prMore">Read our Community Rules →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <span class="eyebrow section-eyebrow" data-i18n="alsoE">And more</span>
+      <h2 data-i18n="alsoT">Little things that help.</h2>
+      <div class="also" style="text-align:left">
+        <div class="rise"><strong data-i18n="a1t">Widgets</strong><span data-i18n="a1d">See who's due a hello right on your Home Screen.</span></div>
+        <div class="rise"><strong data-i18n="a2t">Apple Watch</strong><span data-i18n="a2d">Your day's reminders on your wrist.</span></div>
+        <div class="rise"><strong data-i18n="a3t">Who watched</strong><span data-i18n="a3d">See which friends watched the videos you post.</span></div>
+        <div class="rise"><strong data-i18n="a4t">Your archive</strong><span data-i18n="a4d">Everything you post is kept for you, to look back on or post again.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap center">
+      <span class="eyebrow section-eyebrow" data-i18n="faqE">FAQ</span>
+      <h2 data-i18n="faqT">Questions, answered.</h2>
+      <div class="faq" style="text-align:left">
+        <details><summary data-i18n="q1">Is Reach free?</summary><p data-i18n="a1">Yes. Reach is free to download and use, with no ads.</p></details>
+        <details><summary data-i18n="q2">Do my friends need Reach too?</summary><p data-i18n="a2">To chat, post and plan together, yes. Send them your invite link or QR code from the app. Reminders and birthdays work for anyone you add, on Reach or not.</p></details>
+        <details><summary data-i18n="q3">Who can see my posts?</summary><p data-i18n="a3">Only the people you're connected with on Reach. Posts are encrypted for them alone and leave the feed after 7 days.</p></details>
+        <details><summary data-i18n="q4">Is there an Android version?</summary><p data-i18n="a4">Not yet. Reach is available for iPhone, with widgets and an Apple Watch app.</p></details>
+        <details><summary data-i18n="q5">How do I get help?</summary><p data-i18n="a5">Email us at <a href="mailto:hello@reachapp-people.com">hello@reachapp-people.com</a>. We read everything.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="final rise">
+    <img class="icon" src="assets/icon.png" alt="">
+    <h2 data-i18n="finalT">Your people are waiting.</h2>
+    <p data-i18n="finalD">Download Reach and bring your closest friends and family with you.</p>
+    <a class="store light" href="https://apps.apple.com/app/id6758571466">
+      <svg><use href="#apple"/></svg>
+      <span><small data-i18n="storeSmall">Download on the</small><strong>App Store</strong></span>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand"><img src="assets/icon.png" alt="">Reach</div>
+    <div class="links">
+      <a href="https://join.reachapp-people.com/rules" data-i18n="fRules">Community Rules</a>
+      <a href="privacy-policy/" data-i18n="fPrivacy">Privacy Policy</a>
+      <a href="terms-conditions/" data-i18n="fTerms">Terms</a>
+      <a href="support/" data-i18n="fSupport">Support</a>
+      <a href="mailto:hello@reachapp-people.com">hello@reachapp-people.com</a>
+    </div>
+    <div>© <span id="year">2026</span> Black Yellow Studio</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var T = {
+    en: {},
+    es: {
+      navFeatures: "Funciones", navPrivacy: "Privacidad", navFaq: "Preguntas",
+      heroEyebrow: "Solo tu gente",
+      heroTitle: "Mantente cerca de quien importa.",
+      heroLead: "Reach es un lugar privado para tus amigos y familia más cercanos: un feed tranquilo, chats, planes juntos y recordatorios suaves para saludar. Sin anuncios. Sin desconocidos. Cifrado de extremo a extremo.",
+      storeSmall: "Descárgalo en el", heroNote: "Gratis · para iPhone",
+      p1t: "Solo tu círculo", p1d: "Amigos y familia que conoces de verdad. Sin seguidores ni desconocidos.",
+      p2t: "Privado por diseño", p2d: "Los mensajes y publicaciones están cifrados de extremo a extremo.",
+      p3t: "Sin anuncios ni algoritmo", p3d: "Tu feed es tu gente, en orden. No se vende nada.",
+      p4t: "Durante 7 días", p4d: "Las publicaciones salen del feed tras una semana. Las tuyas quedan en tu archivo.",
+      f1e: "Hoy", f1t: "Que ninguna amistad se enfríe.",
+      f1d: "Cada día, Reach te muestra a quién toca saludar, quién cumple años y qué tienes planeado. Toca Saludar, escríbele a tu manera y Reach recuerda cuándo hablasteis por última vez.",
+      f1c1: "Recordatorios suaves", f1c2: "Cumpleaños", f1c3: "Tu semana, sin puntuaciones",
+      f2e: "Feed", new: "Nuevo", f2t: "Comparte momentos, no una actuación.",
+      f2d: "Publica fotos, carruseles de hasta 10 y vídeos de 15 segundos solo para tu gente. Añade stickers, etiqueta a amigos, menciónalos en comentarios o tapa una foto para que la rasquen. Todo sale del feed a los 7 días.",
+      f2c1: "Carruseles", f2c2: "Stickers en vídeos", f2c3: "@menciones", f2c4: "Fotos sorpresa",
+      f3e: "Mensajes", f3t: "Chats que se sienten como en casa.",
+      f3d: "Chats privados y de grupo con fotos, notas de voz y reacciones, cifrados de extremo a extremo. Presenta a dos amigos con una tarjeta y con un toque se conectan.",
+      f3c1: "Grupos", f3c2: "Notas de voz", f3c3: "Presentaciones",
+      f4e: "Planes", f4t: "De «a ver si quedamos» a «nos vemos el sábado».",
+      f4d: "Crea un plan en segundos, invita a tus amigos y mira quién se apunta. Tu próximo plan aparece primero, con cuenta atrás y el sitio en Mapas. Los que ya pasaron se convierten en recuerdos.",
+      f4c1: "Planes compartidos", f4c2: "Quién lleva qué", f4c3: "Recuerdos",
+      f5e: "Personas", f5t: "Cada amigo tiene su historia.",
+      f5d: "Abre a cualquiera para ver cómo habéis estado en contacto, vuestro próximo plan y los momentos compartidos, todo junto en un mismo lugar.",
+      f5c1: "Perfiles", f5c2: "Momentos", f5c3: "Notas",
+      howE: "Cómo funciona", howT: "Tu círculo, en tres pasos.",
+      s1t: "Añade a tu gente", s1d: "Elige a los amigos y familiares con los que quieres estar cerca, y cada cuánto te gustaría hablar.",
+      s2t: "Invítalos", s2d: "Envía un enlace o enseña tu código QR. Cuando se unan, podréis chatear, publicar y quedar.",
+      s3t: "Mantente cerca", s3d: "Reach te avisa con suavidad cuando toca saludar, para que nadie se aleje.",
+      prE: "Privacidad", prT: "Hecho para que tu vida siga siendo tuya.",
+      prD: "Reach no gana dinero con nada de lo que compartes. No hay negocio de anuncios ni nada que vender.",
+      pc1t: "Cifrado de extremo a extremo", pc1d: "Mensajes, publicaciones y fotos se sellan en tu teléfono. Ni el equipo de Reach puede leerlos.",
+      pc2t: "Seguro por defecto", pc2d: "Las fotos se revisan en tu teléfono. No se pueden publicar desnudos, y en los chats llegan tapados.",
+      pc3t: "Copia en tu iCloud", pc3d: "Tu gente, tus chats y tus planes se guardan cifrados en tu propio iCloud.",
+      prMore: "Lee nuestras normas de la comunidad →",
+      alsoE: "Y más", alsoT: "Pequeñas cosas que ayudan.",
+      a1t: "Widgets", a1d: "Mira a quién toca saludar desde tu pantalla de inicio.",
+      a2t: "Apple Watch", a2d: "Los recordatorios del día en tu muñeca.",
+      a3t: "Quién lo vio", a3d: "Mira qué amigos han visto los vídeos que publicas.",
+      a4t: "Tu archivo", a4d: "Todo lo que publicas se guarda para ti, para recordarlo o volver a publicarlo.",
+      faqE: "Preguntas", faqT: "Preguntas frecuentes.",
+      q1: "¿Reach es gratis?", a1: "Sí. Reach es gratis para descargar y usar, y no tiene anuncios.",
+      q2: "¿Mis amigos también necesitan Reach?", a2: "Para chatear, publicar y quedar juntos, sí. Envíales tu enlace de invitación o tu código QR desde la app. Los recordatorios y cumpleaños funcionan con cualquiera que añadas, esté en Reach o no.",
+      q3: "¿Quién puede ver mis publicaciones?", a3: "Solo las personas con las que estás conectado en Reach. Las publicaciones se cifran solo para ellas y salen del feed a los 7 días.",
+      q4: "¿Hay versión para Android?", a4: "Todavía no. Reach está disponible para iPhone, con widgets y app para Apple Watch.",
+      q5: "¿Cómo consigo ayuda?", a5: "Escríbenos a <a href=\"mailto:hello@reachapp-people.com\">hello@reachapp-people.com</a>. Lo leemos todo.",
+      finalT: "Tu gente te espera.", finalD: "Descarga Reach y trae contigo a tus amigos y familia más cercanos.",
+      fRules: "Normas de la comunidad", fPrivacy: "Política de privacidad", fTerms: "Términos", fSupport: "Soporte",
+      altToday: "La pantalla Hoy de Reach", altWeek: "Tu semana en Reach", altCompose: "Creando un carrusel",
+      altCarousel: "Un carrusel en el feed", altVideo: "Un vídeo con stickers", altChat: "Un chat privado",
+      altGroup: "Un chat de grupo", altPlans: "Planes", altProfile: "El perfil de una amiga", altMoments: "Momentos compartidos"
+    },
+    de: {
+      navFeatures: "Funktionen", navPrivacy: "Datenschutz", navFaq: "FAQ",
+      heroEyebrow: "Nur deine Leute",
+      heroTitle: "Bleib den Menschen nah, die zählen.",
+      heroLead: "Reach ist ein privater Ort für deine engsten Freunde und deine Familie: ein ruhiger Feed, Chats, gemeinsame Pläne und sanfte Erinnerungen, mal Hallo zu sagen. Keine Werbung. Keine Fremden. Ende-zu-Ende-verschlüsselt.",
+      storeSmall: "Laden im", heroNote: "Kostenlos · für iPhone",
+      p1t: "Nur dein Kreis", p1d: "Freunde und Familie, die du wirklich kennst. Keine Follower, keine Fremden.",
+      p2t: "Privat von Grund auf", p2d: "Nachrichten und Beiträge sind Ende-zu-Ende-verschlüsselt.",
+      p3t: "Keine Werbung, kein Algorithmus", p3d: "Dein Feed sind deine Leute, der Reihe nach. Nichts wird verkauft.",
+      p4t: "7 Tage lang", p4d: "Beiträge verschwinden nach einer Woche aus dem Feed. Deine bleiben in deinem Archiv.",
+      f1e: "Heute", f1t: "Keine Freundschaft schläft mehr ein.",
+      f1d: "Jeden Tag zeigt dir Reach, wem du mal Hallo sagen solltest, wer Geburtstag hat und was ansteht. Tippe auf „Hallo sagen“, melde dich auf deine Art, und Reach merkt sich, wann ihr zuletzt gesprochen habt.",
+      f1c1: "Sanfte Erinnerungen", f1c2: "Geburtstage", f1c3: "Deine Woche, ohne Punkte",
+      f2e: "Feed", new: "Neu", f2t: "Teile Momente, keine Show.",
+      f2d: "Poste Fotos, Karussells mit bis zu 10 Bildern und 15-Sekunden-Videos nur für deine Leute. Füge Sticker hinzu, markiere Freunde, erwähne sie in Kommentaren oder verdecke ein Foto zum Freirubbeln. Alles verschwindet nach 7 Tagen aus dem Feed.",
+      f2c1: "Karussells", f2c2: "Video-Sticker", f2c3: "@Erwähnungen", f2c4: "Überraschungsfotos",
+      f3e: "Nachrichten", f3t: "Chats, die sich wie zu Hause anfühlen.",
+      f3d: "Private Einzel- und Gruppenchats mit Fotos, Sprachnachrichten und Reaktionen, Ende-zu-Ende-verschlüsselt. Stelle zwei Freunde mit einer Karte vor, und ein Tipp verbindet sie.",
+      f3c1: "Gruppen", f3c2: "Sprachnachrichten", f3c3: "Vorstellungen",
+      f4e: "Pläne", f4t: "Aus „wir sollten mal“ wird „bis Samstag“.",
+      f4d: "Erstelle in Sekunden einen Plan, lade Freunde ein und sieh, wer dabei ist. Dein nächster Plan steht oben, mit Countdown und dem Ort in Karten. Was stattgefunden hat, wird zur Erinnerung.",
+      f4c1: "Gemeinsame Pläne", f4c2: "Wer bringt was mit", f4c3: "Erinnerungen",
+      f5e: "Menschen", f5t: "Jeder Freund hat seine Geschichte.",
+      f5d: "Öffne jemanden und sieh, wie ihr in Kontakt geblieben seid, euren nächsten Plan und eure gemeinsamen Momente – alles an einem Ort.",
+      f5c1: "Profile", f5c2: "Momente", f5c3: "Notizen",
+      howE: "So funktioniert's", howT: "Dein Kreis in drei Schritten.",
+      s1t: "Füge deine Leute hinzu", s1d: "Wähle die Freunde und Familie, denen du nah bleiben willst, und wie oft ihr euch melden möchtet.",
+      s2t: "Lade sie ein", s2d: "Schick einen Link oder zeig deinen QR-Code. Sobald sie dabei sind, könnt ihr chatten, posten und planen.",
+      s3t: "Bleib in Kontakt", s3d: "Reach erinnert dich sanft, wenn es Zeit für ein Hallo ist, damit niemand verloren geht.",
+      prE: "Datenschutz", prT: "Gemacht, damit dein Leben deins bleibt.",
+      prD: "Reach verdient an nichts, was du teilst. Es gibt kein Werbegeschäft und nichts zu verkaufen.",
+      pc1t: "Ende-zu-Ende-verschlüsselt", pc1d: "Nachrichten, Beiträge und Fotos werden auf deinem Handy versiegelt. Nicht einmal das Reach-Team kann sie lesen.",
+      pc2t: "Sicher von Anfang an", pc2d: "Fotos werden auf deinem Handy geprüft. Nacktheit lässt sich nicht posten und kommt in Chats verdeckt an.",
+      pc3t: "Gesichert in deiner iCloud", pc3d: "Deine Leute, Chats und Pläne werden verschlüsselt in deiner eigenen iCloud gesichert.",
+      prMore: "Unsere Community-Regeln lesen →",
+      alsoE: "Und mehr", alsoT: "Kleine Dinge, die helfen.",
+      a1t: "Widgets", a1d: "Sieh direkt auf dem Home-Bildschirm, wer dran ist.",
+      a2t: "Apple Watch", a2d: "Die Erinnerungen des Tages am Handgelenk.",
+      a3t: "Wer zugeschaut hat", a3d: "Sieh, welche Freunde deine Videos angeschaut haben.",
+      a4t: "Dein Archiv", a4d: "Alles, was du postest, wird für dich aufbewahrt – zum Zurückschauen oder erneut Posten.",
+      faqE: "FAQ", faqT: "Fragen und Antworten.",
+      q1: "Ist Reach kostenlos?", a1: "Ja. Reach ist kostenlos herunterzuladen und zu nutzen, ohne Werbung.",
+      q2: "Brauchen meine Freunde auch Reach?", a2: "Zum Chatten, Posten und gemeinsamen Planen ja. Schick ihnen deinen Einladungslink oder QR-Code aus der App. Erinnerungen und Geburtstage funktionieren für alle, die du hinzufügst – mit oder ohne Reach.",
+      q3: "Wer sieht meine Beiträge?", a3: "Nur die Menschen, mit denen du auf Reach verbunden bist. Beiträge werden nur für sie verschlüsselt und verschwinden nach 7 Tagen aus dem Feed.",
+      q4: "Gibt es eine Android-Version?", a4: "Noch nicht. Reach gibt es für das iPhone, mit Widgets und einer Apple-Watch-App.",
+      q5: "Wie bekomme ich Hilfe?", a5: "Schreib uns an <a href=\"mailto:hello@reachapp-people.com\">hello@reachapp-people.com</a>. Wir lesen alles.",
+      finalT: "Deine Leute warten schon.", finalD: "Lade Reach und nimm deine engsten Freunde und deine Familie mit.",
+      fRules: "Community-Regeln", fPrivacy: "Datenschutz", fTerms: "AGB", fSupport: "Support",
+      altToday: "Der Heute-Bildschirm von Reach", altWeek: "Deine Woche in Reach", altCompose: "Ein Karussell erstellen",
+      altCarousel: "Ein Karussell im Feed", altVideo: "Ein Video mit Stickern", altChat: "Ein privater Chat",
+      altGroup: "Ein Gruppenchat", altPlans: "Pläne", altProfile: "Das Profil einer Freundin", altMoments: "Gemeinsame Momente"
+    }
+  };
+  var ES_SHOTS = { today: 1, week: 1, chat: 1, group: 1, plans: 1, profile: 1, moments: 1, feed: 1, post: 1, intro: 1, messages: 1, contacts: 1, settings: 1 };
+
+  // English is what's in the page: kept from it, so switching back works.
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { T.en[el.getAttribute("data-i18n")] = el.innerHTML; });
+  T.en.altToday = "Reach's Today screen"; T.en.altWeek = "Your week in Reach"; T.en.altCompose = "Making a carousel";
+  T.en.altCarousel = "A carousel in the feed"; T.en.altVideo = "A video with stickers"; T.en.altChat = "A private chat";
+  T.en.altGroup = "A group chat"; T.en.altPlans = "Plans"; T.en.altProfile = "A friend's profile"; T.en.altMoments = "Moments together";
+
+  function apply(lang) {
+    var t = T[lang] || T.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (t[key] != null) el.innerHTML = t[key]; else if (T.en[key] != null) el.innerHTML = T.en[key];
+    });
+    document.querySelectorAll("img[data-shot]").forEach(function (img) {
+      var name = img.getAttribute("data-shot");
+      img.src = "assets/screens/" + (lang === "es" && ES_SHOTS[name] ? "es/" : "") + name + ".webp";
+      var altKey = img.getAttribute("data-i18n-alt");
+      if (altKey) img.alt = t[altKey] || T.en[altKey] || "";
+    });
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem("reach-lang"); } catch (e) {}
+  var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+  apply(saved || (T[nav] ? nav : "en"));
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      try { localStorage.setItem("reach-lang", lang); } catch (e) {}
+      apply(lang);
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Things rise into place as they come on screen.
+  var items = document.querySelectorAll(".rise");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
