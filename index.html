@@ -596,7 +596,7 @@
     });
     document.querySelectorAll("img[data-shot]").forEach(function (img) {
       var name = img.getAttribute("data-shot");
-      img.src = "assets/screens/" + (lang === "es" && ES_SHOTS[name] ? "es/" : "") + name + ".webp";
+      img.src = "assets/screens/" + (lang === "es" && ES_SHOTS[name] ? "es/" : "") + name + ".webp?v=290";
       var altKey = img.getAttribute("data-i18n-alt");
       if (altKey) img.alt = t[altKey] || T.en[altKey] || "";
     });
